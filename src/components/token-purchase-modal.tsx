@@ -1,6 +1,6 @@
 "use client";
 
-import { Coins, Zap, CreditCard } from "lucide-react";
+import { Coins, Zap, CreditCard, QrCode } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -47,7 +47,7 @@ export function TokenPurchaseModal({ open, onClose }: TokenPurchaseModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-2xl bg-card border-border">
+      <DialogContent className="sm:max-w-2xl bg-card border-border max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Coins className="w-6 h-6 text-primary" />
@@ -72,7 +72,7 @@ export function TokenPurchaseModal({ open, onClose }: TokenPurchaseModalProps) {
               }`}
             >
               {pkg.popular && (
-                <Badge className="absolute -top-2 -right-2 bg-gradient-purple-pink border-0">
+                <Badge className="absolute top-2 right-2 bg-gradient-purple-pink border-0 z-10">
                   Popular
                 </Badge>
               )}
@@ -102,11 +102,39 @@ export function TokenPurchaseModal({ open, onClose }: TokenPurchaseModalProps) {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 p-4 rounded-lg bg-secondary/50 border border-border">
-          <CreditCard className="w-5 h-5 text-muted-foreground" />
-          <span className="text-sm text-muted-foreground">
-            Pago seguro con tarjeta de crédito/débito
-          </span>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between p-4 rounded-xl border border-primary/30 bg-primary/10 select-none cursor-pointer hover:bg-primary/20 transition-colors">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-primary/20">
+                <QrCode className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <span className="text-sm font-bold block text-foreground">
+                  Paga con Simple QR
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  Cualquier banco boliviano (BCP, BNB, Banco Unión, etc.)
+                </span>
+              </div>
+            </div>
+            <Badge className="bg-primary/20 text-primary hover:bg-primary/30 border-0">
+              Recomendado
+            </Badge>
+          </div>
+
+          <div className="flex items-center gap-3 p-4 rounded-xl bg-secondary/50 border border-border select-none cursor-pointer hover:bg-secondary/70 transition-colors">
+            <div className="p-2 rounded-lg bg-background">
+              <CreditCard className="w-6 h-6 text-muted-foreground" />
+            </div>
+            <div>
+              <span className="text-sm font-bold block text-muted-foreground">
+                Tarjeta de Crédito / Débito
+              </span>
+              <span className="text-xs text-muted-foreground">
+                Pagos internacionales seguros
+              </span>
+            </div>
+          </div>
         </div>
 
         <div className="flex gap-2">

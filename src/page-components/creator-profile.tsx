@@ -28,9 +28,9 @@ const plans = [
     price: 15,
     period: "month" as const,
     benefits: [
-      "Acceso a publicaciones exclusivas",
-      "Participar en encuestas",
-      "Badge de suscriptor",
+      "Acceso a mi feed VIP completo",
+      "Fotos exclusivas diarias",
+      "Poder enviarme mensajes directos",
     ],
     popular: false,
     subscribed: false,
@@ -41,9 +41,9 @@ const plans = [
     period: "month" as const,
     benefits: [
       "Todo del plan Básico",
-      "Contenido multimedia exclusivo",
-      "Chat privado con el creador",
-      "Acceso anticipado",
+      "Fotos y videos sin censura",
+      "Chat privado prioritario conmigo",
+      "Acceso directo a mi número VIP",
     ],
     popular: true,
     subscribed: false,
@@ -54,10 +54,10 @@ const plans = [
     period: "month" as const,
     benefits: [
       "Todo del plan Premium",
-      "Video llamada mensual",
-      "Contenido personalizado",
-      "Menciones en streams",
-      "Descuentos en merchandise",
+      "Video llamada mensual de 15 min",
+      "Peticiones de fotos personalizadas",
+      "Calificación de perfil (Rate my...)",
+      "Te sigo de vuelta en redes",
     ],
     popular: false,
     subscribed: false,
@@ -104,12 +104,8 @@ export default function CreatorProfilePage() {
       <Navbar />
 
       {/* Banner */}
-      <div className="relative h-64 sm:h-80">
-        <img
-          src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200"
-          alt="Banner"
-          className="w-full h-full object-cover"
-        />
+      <div className="relative h-64 sm:h-80 bg-gradient-purple-pink">
+        <div className="absolute inset-0 bg-black/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
       </div>
 
@@ -117,16 +113,16 @@ export default function CreatorProfilePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
         <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-end">
           <img
-            src="https://i.pravatar.cc/150?img=1"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
             alt="Avatar"
             className="w-32 h-32 rounded-2xl border-4 border-background object-cover"
           />
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <h1 className="text-3xl font-bold">María López</h1>
+              <h1 className="text-3xl font-bold">Valentina Rojas</h1>
               <CheckCircle2 className="w-6 h-6 text-primary" />
             </div>
-            <p className="text-muted-foreground">@marialopez</p>
+            <p className="text-muted-foreground">@valentinarojas</p>
           </div>
           <div className="flex gap-2">
             <Button
@@ -168,19 +164,18 @@ export default function CreatorProfilePage() {
         </div>
 
         <p className="mt-4 text-muted-foreground max-w-2xl">
-          Artista digital y creadora de contenido. Comparto mi proceso creativo,
-          tutoriales y contenido exclusivo para mis suscriptores. 🎨✨
+          Modelo y creadora de contenido. ¡Suscríbete ahora para desbloquear TODO mi contenido exclusivo, ver mis fotos y videos más privados, y chatear conmigo directamente! 💋✨
         </p>
 
         {/* Tags */}
         <div className="flex gap-2 mt-4">
-          <Badge variant="secondary">Arte Digital</Badge>
-          <Badge variant="secondary">Ilustración</Badge>
-          <Badge variant="secondary">Diseño</Badge>
+          <Badge variant="secondary">Modelaje</Badge>
+          <Badge variant="secondary">Exclusivo</Badge>
+          <Badge variant="secondary">VIP</Badge>
         </div>
 
         {/* Content */}
-        <Tabs defaultValue="content" className="mt-8">
+        <Tabs defaultValue="plans" className="mt-8">
           <TabsList className="bg-card border border-border">
             <TabsTrigger value="content" className="gap-2">
               <ImageIcon className="w-4 h-4" />
@@ -224,12 +219,12 @@ export default function CreatorProfilePage() {
 
           <TabsContent value="about" className="mt-6">
             <div className="max-w-2xl p-6 rounded-2xl bg-card border border-border">
-              <h3 className="text-xl font-bold mb-4">Acerca de María López</h3>
+              <h3 className="text-xl font-bold mb-4">Acerca de Valentina Rojas</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Soy María López, artista digital boliviana con más de 5 años de
-                experiencia. Me apasiona crear ilustraciones digitales y
-                compartir mi proceso creativo con la comunidad. En mi página
-                encontrarás tutoriales, behind the scenes y contenido exclusivo.
+                ¡Hola amores! Bienvenidos a mi rincón más privado. 🔥 Aquí encontrarás
+                fotos y videos que no puedo subir a ninguna otra red social. Suscríbete
+                para hablar directamente conmigo, acceder a TODO mi archivo VIP, y
+                pedirme contenido personalizado. Besos! 😘
               </p>
             </div>
           </TabsContent>
@@ -239,7 +234,7 @@ export default function CreatorProfilePage() {
       <GiftModal
         open={showGiftModal}
         onClose={() => setShowGiftModal(false)}
-        recipientName="María López"
+        recipientName="Valentina Rojas"
         userTokens={250}
       />
     </div>
